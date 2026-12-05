@@ -8,8 +8,8 @@ cc: $t.cpp
 	cp -n $< $@
 
 %: %.cpp
-	if [ "$@" != "Makefile" ]; then \
-		g++ $^ -o $@ -std=c++14 -O0 -pipe -s -Wpedantic -Wconversion; \
-	fi
+	g++ $^ -o $@ -std=c++14 -O0 -pipe -s -Wpedantic -Wconversion
 
 .PHONY: new
+default.cpp:
+Makefile:
