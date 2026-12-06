@@ -49,24 +49,6 @@ void bfs_corner0(int start, int *corners) {
     }
 }
 
-void bfs(int start) {
-    dist[start]=1;
-
-    queue<int> que;
-    que.push(start);
-    while (que.size()) {
-        auto i = que.front();
-        que.pop();
-
-        for (auto j : edges[i]) {
-            if (!dist[j]) {
-                que.push(j);
-                dist[j] = dist[i]+1;
-            }
-        }
-    }
-}
-
 void set_edges(int x,int y,int dx,int dy){
     int curr=grid[y][x];
     int min_n=0, min_v=INT_MAX;
