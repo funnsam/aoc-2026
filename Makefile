@@ -11,5 +11,9 @@ cc: $t.cpp
 	g++ $^ -o $@ -std=c++14 -O0 -pipe -s -Wpedantic -Wconversion
 
 .PHONY: new
+
 default.cpp:
-Makefile:
+
+Makefile: Makefile.cpp
+
+Makefile.cpp: default.cpp

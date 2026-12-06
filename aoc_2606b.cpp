@@ -1,3 +1,6 @@
+// NOTE: this program outputs a wolfram alpha expression, first 2 elements of the result is the
+// answer
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -8,12 +11,13 @@ using namespace std;
 
 #define in_array(n,ar) do { for(int i=0;i<(n);i++) cin>>(ar)[i]; } while (0)
 
-int grid[2000][2000];
 unordered_set<int> edges[3000];
-char temp[1000];
-int dist[3][3000], size;
+char temp[100];
+int dist[3000], size;
+int grid[300][300];
+int2 pos[3000];
 
-void bfs_corner0(int start, int *dist, int *corners) {
+void bfs_corner0(int start, int *corners) {
     int corner_i=1;
     dist[start]=1;
 
@@ -45,7 +49,7 @@ void bfs_corner0(int start, int *dist, int *corners) {
     }
 }
 
-void bfs(int start, int *dist) {
+void bfs(int start) {
     dist[start]=1;
 
     queue<int> que;
@@ -63,16 +67,18 @@ void bfs(int start, int *dist) {
     }
 }
 
-// void discover(int x,int y,int dx,int dy){
-//     int curr=grid[y][x];
-//     int min_n, min_v=INT_MAX;
-//     for(auto next:edges[curr]) {
-//         if(dist[edges[next]] < min_v) {
-//             min_n = next;
-//         }
-//     }
-//     grid[y+dy][x+dx]=min_n;
-// }
+void set_edges(int x,int y,int dx,int dy){
+    int curr=grid[y][x];
+    int min_n=0, min_v=INT_MAX;
+    for(auto next:edges[curr]) {
+        if(dist[next] < min_v) {
+            min_n = next;
+            min_v = dist[next];
+        }
+    }
+
+    grid[y+dy][x+dx]=min_n;
+}
 
 signed main() {
     ios::sync_with_stdio(false); cin.tie(0); cout.tie(0);
@@ -107,21 +113,43 @@ signed main() {
     }
 
     grid[0][0]=corners[0];
-    bfs_corner0(corners[0], dist[0], corners);
-    bfs(grid[0][size-1], dist[1]);
-    // bfs(grid[size-1][0], dist[2]);
+    bfs_corner0(corners[0], corners);
 
-    // for (int i=size-1;i>1;i--) {
-    //     discover(0,i, 0,-1);
-    //     discover(i,0, -1,0);
-    //     discover(size-1,i, 0,-1);
-    //     discover(i,size-1, -1,0);
-    // }
+    for (int i=size-1;i>1;i--) {
+        set_edges(i,0, -1,0);
+        set_edges(0,i, 0,-1);
+    }
 
-    for (int i=1;i<=size*size;i++) {
-        if (dist[0][i] == size && dist[0][i] == dist[1][i]) {
-            cout<<i<<'\n';
+    for (int y=1;y<size;y++) {
+        for (int x=1;x<size;x++) {
+            int l=grid[y][x-1], u=grid[y-1][x];
+            for (auto e:edges[l]) {
+                if (edges[u].find(e) == edges[u].end()) continue;
+                if (e != grid[y-1][x-1]) {
+                    grid[y][x] = e;
+                    break;
+                }
+            }
         }
     }
+
+    for (int y=0;y<size;y++) {
+        for (int x=0;x<size;x++) {
+            pos[grid[y][x]]={x,y};
+        }
+    }
+
+    auto p1=pos[1];
+    auto p2=pos[2];
+    auto p3=pos[3];
+    auto p4=pos[2026];
+
+    // A(47,30); B(29,59); C(56,35)
+    printf(
+        "({{47,29,56},{30,59,35},{1,1,1}} . {{%d,%d,%d},{%d,%d,%d},{1,1,1}}^(-1)) . ({%d,%d,1})\n",
+        p1.ff, p2.ff, p3.ff,
+        p1.ss, p2.ss, p3.ss,
+        p4.ff, p4.ss
+    );
     return 0;
 }
