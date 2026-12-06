@@ -12,8 +12,7 @@ cc: $t.cpp
 
 .PHONY: new
 
-default.cpp:
-
 Makefile: Makefile.cpp
-
+	@ true
 Makefile.cpp: default.cpp
+	@ true
